@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uk" data-l="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mykhailo Olizarovych — portfolio</title>
+<meta name="claude:search" content="Personal portfolio page of a backend developer student, laid out like an engineering drawing sheet with a title block. It shows a featured full-stack project with a page-transition animation and screenshots, other projects, skills and contacts. Switches between Ukrainian and English. Similar to a developer resume or CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, precise, an engineer's sheet, not a sales page.
+   IDEA: an engineering drawing sheet: grid paper, blue ink, a title block, numbered sheets per project.
+   PICTURE: the featured project running in a browser frame, drawn on the grid with dimension lines.
+   COLOUR and TYPE: white grid paper + blueprint ink #1b3fd1, red stamp accent #e2412b; Archivo 800 titles, Inter body.
+   LAYOUT: title block band, featured sheet with the picture, project sheets, skills table, contacts footer. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfcff,#0d1430);--ink:light-dark(#121a33,#e8edff);--mut:light-dark(#4d5878,#a9b4dc);
+--blue:light-dark(#1b3fd1,#8fa6ff);--grid:light-dark(#1b3fd114,#8fa6ff14);--grid2:light-dark(#1b3fd126,#8fa6ff22);
+--line:light-dark(#1b3fd1,#8fa6ff);--red:light-dark(#e2412b,#ff7a63);--card:light-dark(#ffffff,#121b3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+[data-l=uk] [lang=en],[data-l=en] [lang=uk]{display:none}
+a{color:var(--blue)}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:22px;font-weight:700}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--mut)}
+p{margin:.6em 0;max-width:68ch}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--line)}
+.top .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.top nav a,.lang button{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink);text-decoration:none;border-radius:6px;font-weight:500}
+.top nav a:hover{background:var(--grid2)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden}
+.lang button{border:0;background:none;font:600 14px Inter,sans-serif;cursor:pointer;min-width:48px;justify-content:center;border-radius:0}
+.lang button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.brand{font:800 18px Archivo,sans-serif;text-decoration:none;color:var(--ink)}
+/* title block */
+.tb{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:2px solid var(--line);background:var(--card)}
+.tb>div{padding:clamp(18px,3vw,32px)}
+.tb .who{border-inline-end:2px solid var(--line)}
+.lead{font-size:clamp(17px,2vw,20px);color:var(--mut);margin-top:14px}
+.cells{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0!important}
+.cells div{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:12px 16px}
+.cells div:nth-child(2n){border-inline-end:0}.cells div:nth-last-child(-n+2){border-bottom:0}
+.cells b{display:block;font-size:15px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:8px;font-weight:600;text-decoration:none;color:var(--ink);background:var(--card)}
+.btn.pri{background:var(--blue);color:var(--bg)}
+.btn:hover{transform:translateY(-1px)}
+/* featured sheet */
+.sheet{border:2px solid var(--line);background:var(--card);position:relative}
+.sheet-h{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;padding:16px clamp(16px,3vw,28px);border-bottom:2px solid var(--line)}
+.stamp{color:var(--red);border:2px solid var(--red);border-radius:6px;padding:2px 10px;font:700 13px Archivo,sans-serif;transform:rotate(-3deg);display:inline-block;white-space:nowrap}
+.feat{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);padding:clamp(16px,3vw,32px)}
+.draw{position:relative;padding:22px 0 0 26px}
+.frame{border:1.5px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:10px 10px 0 var(--grid2)}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1.5px solid var(--line);background:var(--card)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line)}
+.frame .bar span{margin-inline-start:8px}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.dim{position:absolute;color:var(--blue);font:500 12px "JetBrains Mono",monospace}
+.dim.w{top:0;left:26px;right:0;border-top:1.5px solid var(--line);text-align:center}
+.dim.w::before,.dim.w::after{content:"";position:absolute;top:-7px;height:12px;border-left:1.5px solid var(--line)}
+.dim.w::before{left:0}.dim.w::after{right:0}
+.dim.w span,.dim.h span{background:var(--card);padding:0 8px;position:relative;top:-10px}
+.dim.h{top:22px;bottom:0;left:0;border-left:1.5px solid var(--line);writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}
+.dim.h span{left:-10px;top:0}
+.cap{margin-top:12px}
+.facts{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.facts li{padding-inline-start:26px;position:relative}
+.facts li::before{content:"";position:absolute;left:2px;top:.55em;width:12px;height:12px;border:2px solid var(--blue);transform:rotate(45deg)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{font:500 13px "JetBrains Mono",monospace;border:1.5px solid var(--grid2);background:var(--bg);padding:4px 8px;border-radius:5px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;border-top:2px solid var(--line);padding:clamp(16px,3vw,28px)}
+.gal figure{flex:0 0 min(78%,420px);scroll-snap-align:start;margin:0}
+.gal figure.tall{flex-basis:min(40%,190px)}
+.gal img{width:100%;height:240px;object-fit:cover;object-position:top;border:1.5px solid var(--line);border-radius:8px;display:block;background:#fff}
+.gal figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;padding:0 clamp(16px,3vw,28px) 18px}
+.galnav button{min-width:44px;min-height:44px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:700 18px Inter;cursor:pointer}
+/* other sheets */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:22px}
+.proj{border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.proj .sheet-h{padding:12px 18px}
+.proj .body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.proj .body .tags{margin-top:auto;padding-top:14px}
+.proj a.repo{font-weight:600}
+/* skills */
+table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);margin-top:22px}
+th,td{text-align:start;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--grid2)}
+th{width:24%;font:700 16px Archivo,sans-serif}
+td{color:var(--ink)}
+.sec-h{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:22px}
+.edu>div{border:2px solid var(--line);background:var(--card);padding:18px}
+footer{border-top:2px solid var(--line);background:var(--card)}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.copy{border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;padding:0 14px;border-radius:8px;font:600 14px Inter;cursor:pointer}
+@media(max-width:860px){.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tb,.edu{grid-template-columns:minmax(0,1fr)}.tb .who{border-inline-end:0;border-bottom:2px solid var(--line)}
+th{width:auto}tr{display:grid}th{border-bottom:0;padding-bottom:0}.top nav{display:none}.gal img{height:200px}}
+@media(prefers-reduced-motion:no-preference){.frame{animation:rise .7s ease-out both}@keyframes rise{from{opacity:0;transform:translateY(14px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">M. Olizarovych</a>
+  <nav>
+    <a href="#work"><span lang="uk">Проєкти</span><span lang="en">Projects</span></a>
+    <a href="#skills"><span lang="uk">Навички</span><span lang="en">Skills</span></a>
+    <a href="#contact"><span lang="uk">Контакти</span><span lang="en">Contact</span></a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language"><button id="b-uk" aria-pressed="true">UA</button><button id="b-en" aria-pressed="false">EN</button></div>
+</div></header>
+
+<main id="top">
+<section class="band"><div class="wrap">
+  <div class="tb">
+    <div class="who">
+      <div class="mono">github.com/lizaretolo</div>
+      <h1 style="margin-top:10px"><span lang="uk">Михайло Олізарович</span><span lang="en">Mykhailo Olizarovych</span></h1>
+      <p class="lead"><span lang="uk">Backend-розробник: C#, ASP.NET Core, Python. Будую сервери, API та довожу проєкти до деплою: Docker, Nginx, Linux.</span><span lang="en">Backend developer: C#, ASP.NET Core, Python. I build servers and APIs and take projects all the way to deployment: Docker, Nginx, Linux.</span></p>
+      <div class="btns">
+        <a class="btn pri" href="#work"><span lang="uk">Дивитися проєкти</span><span lang="en">See projects</span></a>
+        <a class="btn" href="https://github.com/lizaretolo">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/%D0%BC%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE-%D0%BE%D0%BB%D1%96%D0%B7%D0%B0%D1%80%D0%BE%D0%B2%D0%B8%D1%87-3a1209389">LinkedIn</a>
+      </div>
+    </div>
+    <div class="cells">
+      <div><span class="mono"><span lang="uk">Напрям</span><span lang="en">Focus</span></span><b>Backend</b></div>
+      <div><span class="mono"><span lang="uk">Місто</span><span lang="en">Location</span></span><b><span lang="uk">Одеса, Україна</span><span lang="en">Odesa, Ukraine</span></b></div>
+      <div><span class="mono"><span lang="uk">Навчання</span><span lang="en">Education</span></span><b><span lang="uk">ОТУ «ШАГ» (IT STEP)</span><span lang="en">STEP IT University, Odesa</span></b></div>
+      <div><span class="mono"><span lang="uk">Курс</span><span lang="en">Year</span></span><b><span lang="uk">3-й, 2022–2026</span><span lang="en">3rd, 2022–2026</span></b></div>
+      <div><span class="mono"><span lang="uk">Мови</span><span lang="en">Languages</span></span><b>UA, EN, PL</b></div>
+      <div><span class="mono"><span lang="uk">Аркуш</span><span lang="en">Sheet</span></span><b>1 / 5</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <article class="sheet">
+    <div class="sheet-h">
+      <div><span class="mono"><span lang="uk">Аркуш 2 · головний проєкт</span><span lang="en">Sheet 2 · featured project</span></span>
+      <h2 style="margin-top:6px"><span lang="uk">Сайт-портфоліо архітектора з власною CMS</span><span lang="en">Architect portfolio with its own CMS</span></h2></div>
+      <span class="stamp"><span lang="uk">Працює в продакшні</span><span lang="en">Live in production</span></span>
+    </div>
+    <div class="feat">
+      <div>
+        <div class="draw">
+          <div class="dim w"><span>React 19 · TypeScript</span></div>
+          <div class="dim h"><span>ASP.NET Core 9</span></div>
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span class="mono">architect-portfolio-cms.vercel.app</span></div>
+          <img src="img/flight.gif" width="720" height="450" alt="Card click opens a project page with a smooth flight of the cover image"></div>
+        </div>
+        <p class="mono cap"><span lang="uk">Перехід з картки на сторінку проєкту: обкладинка «летить» на своє місце. Демо-контент.</span><span lang="en">Card to project page: the cover flies into place. Demo content.</span></p>
+      </div>
+      <div>
+        <p><span lang="uk">Повний сайт для архітектора: публічна частина і адмінка, де власник редагує все прямо на сторінці, без коду. Фронтенд, сервер, безпека і деплой зроблені мною від початку до кінця. Сайт працює для реального клієнта.</span><span lang="en">A complete site for an architect: the public part plus an admin mode where the owner edits everything right on the page, no code needed. I built the frontend, server, security and deployment end to end. The site runs for a real client.</span></p>
+        <ul class="facts">
+          <li><span lang="uk">Візуальний редактор: тексти, фото, порядок проєктів і розкладки сторінок змінюються на місці.</span><span lang="en">Visual editor: texts, photos, project order and page layouts are changed in place.</span></li>
+          <li><span lang="uk">Увесь сайт — один JSON-документ з історією 50 ревізій і захистом від одночасного редагування (409 Conflict).</span><span lang="en">The whole site is one JSON document with 50 revisions and optimistic concurrency (409 Conflict).</span></li>
+          <li><span lang="uk">Фото конвертуються в WebP кількох розмірів (SkiaSharp) і віддаються через srcset.</span><span lang="en">Photos are converted to WebP in several sizes (SkiaSharp) and served via srcset.</span></li>
+          <li><span lang="uk">Безпека: PBKDF2 на 600 000 ітерацій, HttpOnly-cookie, перевірка Origin, rate limiting, CSP, очищення SVG.</span><span lang="en">Security: PBKDF2 with 600,000 iterations, HttpOnly cookie, Origin check, rate limiting, CSP, SVG sanitising.</span></li>
+          <li><span lang="uk">Деплой: Docker (non-root, read-only, seccomp), Nginx, systemd, резервні копії.</span><span lang="en">Deployment: Docker (non-root, read-only, seccomp), Nginx, systemd, backups.</span></li>
+          <li><span lang="uk">Власна аналітика відвідувань без cookie: відвідувач рахується через HMAC-хеш.</span><span lang="en">Cookie-free visit analytics: visitors are counted via an HMAC hash.</span></li>
+        </ul>
+        <ul class="tags"><li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind 4</li><li>ASP.NET Core 9</li><li>EF Core</li><li>SQLite</li><li>Docker</li><li>Nginx</li></ul>
+        <div class="btns">
+          <a class="btn pri" href="https://architect-portfolio-cms.vercel.app"><span lang="uk">Відкрити демо</span><span lang="en">Open live demo</span></a>
+          <a class="btn" href="https://github.com/lizaretolo/architect-portfolio-cms"><span lang="uk">Код на GitHub</span><span lang="en">Code on GitHub</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Screenshots">
+      <figure><img src="img/home.jpg" alt="Home page" loading="lazy"><figcaption><span lang="uk">Головна зі списком проєктів</span><span lang="en">Home page with projects</span></figcaption></figure>
+      <figure><img src="img/page-cover.jpg" alt="Project page" loading="lazy"><figcaption><span lang="uk">Сторінка проєкту</span><span lang="en">Project page</span></figcaption></figure>
+      <figure><img src="img/editor-content.jpg" alt="Editor" loading="lazy"><figcaption><span lang="uk">Редактор проєкту в адмінці</span><span lang="en">Project editor in admin mode</span></figcaption></figure>
+      <figure><img src="img/layout-picker.jpg" alt="Layout picker" loading="lazy"><figcaption><span lang="uk">Вибір розкладки сторінки</span><span lang="en">Page layout picker</span></figcaption></figure>
+      <figure class="tall"><img src="img/m-media.jpg" alt="Mobile" loading="lazy"><figcaption><span lang="uk">Мобільна версія</span><span lang="en">Mobile</span></figcaption></figure>
+    </div>
+    <div class="galnav"><button id="gp" aria-label="Previous">←</button><button id="gn" aria-label="Next">→</button></div>
+  </article>
+
+  <div class="grid">
+    <article class="proj">
+      <div class="sheet-h"><span class="mono"><span lang="uk">Аркуш 3 · квіт.–черв. 2026</span><span lang="en">Sheet 3 · Apr–Jun 2026</span></span></div>
+      <div class="body">
+        <h3>Wolfie Messenger Server</h3>
+        <p><span lang="uk">Серверна частина месенджера: реєстрація і JWT-автентифікація, профілі, чати, повідомлення, файли, пристрої, відновлення пароля. Повідомлення в реальному часі через WebSockets. Шари Application, Domain, Infrastructure; DTO окремо від сутностей.</span><span lang="en">Messenger backend: sign-up and JWT auth, profiles, chats, messages, files, devices, password reset. Real-time messaging over WebSockets. Application, Domain and Infrastructure layers; DTOs kept apart from entities.</span></p>
+        <a class="repo" href="https://github.com/lizaretolo/Wolfie-Messenger-Server">github.com/lizaretolo/Wolfie-Messenger-Server</a>
+        <ul class="tags"><li>C#</li><li>.NET 8</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>EF Core</li><li>JWT</li><li>WebSockets</li></ul>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="sheet-h"><span class="mono"><span lang="uk">Аркуш 4 · навчальні, C++</span><span lang="en">Sheet 4 · study, C++</span></span></div>
+      <div class="body">
+        <h3>2048 · Word Guesser</h3>
+        <p><span lang="uk"><b>2048</b> (лют.–бер. 2025): поле 4×4, рух і злиття плиток у чотирьох напрямках, рахунок, перемога і кінець гри. <b>Word Guesser</b> (квіт.–трав. 2025): гра на вгадування слова по літерах зі спробами та станом гри.</span><span lang="en"><b>2048</b> (Feb–Mar 2025): 4×4 board, moving and merging tiles in four directions, score, win and game-over. <b>Word Guesser</b> (Apr–May 2025): letter-by-letter word guessing with attempts and game state.</span></p>
+        <span><a class="repo" href="https://github.com/lizaretolo/2048">2048</a> · <a class="repo" href="https://github.com/lizaretolo/Word-Guesser">Word-Guesser</a></span>
+        <ul class="tags"><li>C++</li><li>STL</li><li>OOP</li><li>Algorithms</li></ul>
+      </div>
+    </article>
+    <article class="proj">
+      <div class="sheet-h"><span class="mono"><span lang="uk">Аркуш 5 · навчальний, верстка</span><span lang="en">Sheet 5 · study, markup</span></span></div>
+      <div class="body">
+        <h3>Kino</h3>
+        <p><span lang="uk">Багатосторінковий сайт про кіно: навігація між сторінками, власні макети та стилі, впорядковані статичні файли.</span><span lang="en">Multi-page cinema website: navigation between pages, custom layouts and styles, organised static assets.</span></p>
+        <a class="repo" href="https://github.com/lizaretolo/Kino">github.com/lizaretolo/Kino</a>
+        <ul class="tags"><li>HTML5</li><li>CSS3</li></ul>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+  <div class="sec-h"><h2><span lang="uk">Навички</span><span lang="en">Skills</span></h2><span class="mono"><span lang="uk">специфікація</span><span lang="en">specification</span></span></div>
+  <table>
+    <tr><th>Backend</th><td>C#, .NET 8/9, ASP.NET Core (Minimal APIs, Web API), Entity Framework Core, REST, JWT, WebSockets</td></tr>
+    <tr><th>Python</th><td>Flask, Django, REST API</td></tr>
+    <tr><th><span lang="uk">Бази даних</span><span lang="en">Databases</span></th><td>PostgreSQL, Microsoft SQL Server, MySQL, SQLite</td></tr>
+    <tr><th><span lang="uk">Деплой</span><span lang="en">Deployment</span></th><td>Docker, Docker Compose, Nginx reverse proxy, Linux, systemd, Git</td></tr>
+    <tr><th>Frontend</th><td>React, TypeScript, JavaScript, Vite, Tailwind CSS, HTML, CSS</td></tr>
+    <tr><th>C++ <span lang="uk">та залізо</span><span lang="en">and hardware</span></th><td><span lang="uk">C++, основи системного та мережевого програмування; ESP32, Arduino, прошивки Betaflight, протоколи телеметрії CRSF, SBUS, UART</span><span lang="en">C++, systems and network programming basics; ESP32, Arduino, Betaflight firmware, CRSF, SBUS and UART telemetry protocols</span></td></tr>
+    <tr><th><span lang="uk">Мови</span><span lang="en">Languages</span></th><td><span lang="uk">Українська — рідна, англійська — вище середнього, польська — середній</span><span lang="en">Ukrainian — native, English — upper-intermediate, Polish — intermediate</span></td></tr>
+  </table>
+  <div class="edu">
+    <div><span class="mono"><span lang="uk">Освіта</span><span lang="en">Education</span></span><h3 style="margin-top:8px"><span lang="uk">Одеський технологічний університет «ШАГ»</span><span lang="en">STEP IT University, Odesa</span></h3><p><span lang="uk">IT STEP Academy, 3-й курс, 2022–2026. Програма: C++, Python, C#, SQL, JavaScript, React, Docker, Azure, мережі.</span><span lang="en">IT STEP Academy, 3rd year, 2022–2026. Curriculum: C++, Python, C#, SQL, JavaScript, React, Docker, Azure, networking.</span></p></div>
+    <div><span class="mono"><span lang="uk">Що шукаю</span><span lang="en">Looking for</span></span><h3 style="margin-top:8px"><span lang="uk">Junior / Trainee Backend</span><span lang="en">Junior / Trainee Backend</span></h3><p><span lang="uk">C# / .NET або Python. Повна чи часткова зайнятість, проєктна робота або стажування; віддалено, гібридно чи в офісі в Одесі.</span><span lang="en">C# / .NET or Python. Full-time, part-time, project work or internship; remote, hybrid or on-site in Odesa.</span></p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2><span lang="uk">Контакти</span><span lang="en">Contact</span></h2>
+  <p><span lang="uk">Пишіть на пошту або в LinkedIn. Весь код — на GitHub.</span><span lang="en">Write by email or on LinkedIn. All code is on GitHub.</span></p>
+  <div class="contacts">
+    <a class="btn pri" href="https://github.com/lizaretolo">github.com/lizaretolo</a>
+    <a class="btn" href="https://www.linkedin.com/in/%D0%BC%D0%B8%D1%85%D0%B0%D0%B9%D0%BB%D0%BE-%D0%BE%D0%BB%D1%96%D0%B7%D0%B0%D1%80%D0%BE%D0%B2%D0%B8%D1%87-3a1209389">LinkedIn</a>
+    <span class="btn" style="cursor:text">lizaretolo@gmail.com</span>
+    <button class="copy" id="cp"><span lang="uk">Скопіювати пошту</span><span lang="en">Copy email</span></button>
+  </div>
+</div></footer>
+
+<script>
+{
+  const root=document.documentElement;
+  const set=l=>{root.dataset.l=l;root.lang=l;document.getElementById('b-uk').setAttribute('aria-pressed',l==='uk');document.getElementById('b-en').setAttribute('aria-pressed',l==='en');try{localStorage.setItem('folio-lang',l)}catch(e){}};
+  let saved=null;try{saved=localStorage.getItem('folio-lang')}catch(e){}
+  if(saved==='en'||saved==='uk')set(saved);
+  document.getElementById('b-uk').addEventListener('click',()=>set('uk'));
+  document.getElementById('b-en').addEventListener('click',()=>set('en'));
+  const g=document.getElementById('gal');
+  const step=d=>{const f=g.querySelector('figure');g.scrollBy({left:d*((f?f.offsetWidth:300)+14),behavior:'smooth'})};
+  document.getElementById('gp').addEventListener('click',()=>step(-1));
+  document.getElementById('gn').addEventListener('click',()=>step(1));
+  g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+  const cp=document.getElementById('cp');
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('lizaretolo@gmail.com');cp.dataset.ok='1';cp.style.borderColor='var(--red)'}catch(e){cp.style.opacity='.6'}});
+}
+</script>
+</body>
+</html>
